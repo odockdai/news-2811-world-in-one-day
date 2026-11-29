@@ -333,29 +333,32 @@ def scene_flood(draw, box, params):
 
 
 def scene_quake(draw, box, params):
-    """A deep crack splitting the ground open, a leaning house, falling debris."""
+    """A deep crack splitting the ground, a leaning house, falling debris."""
     x0, y0, x1, y1 = box
-    hy = _panel(draw, box, (216, 208, 190), (176, 158, 130), 0.52)
+    hy = _panel(draw, box, (222, 214, 196), (178, 160, 132), 0.5)
     w = x1 - x0
     s = w / 10
-    # leaning house left
-    hx = x0 + w * 0.1
-    hw = s * 1.6
-    hh = s * 1.5
-    tilt = 7
+    # leaning house left, cracked wall
+    hx = x0 + w * 0.08
+    hw = s * 1.7
+    hh = s * 1.6
+    tilt = 8
     pts = [(hx, hy), (hx + tilt, hy - hh), (hx + hw + tilt, hy - hh), (hx + hw, hy)]
-    draw.polygon(pts, fill=(148, 130, 108))
+    draw.polygon(pts, fill=(150, 132, 110), outline=(100, 86, 68))
     rp = [(hx - 3 + tilt * 1.2, hy - hh), (hx + hw / 2 + tilt * 1.2, hy - hh - s * 0.6),
           (hx + hw + 3 + tilt * 1.2, hy - hh)]
     draw.polygon(rp, fill=(110, 90, 70))
-    draw.rectangle([hx + tilt * 0.7 + hw * 0.25, hy - hh * 0.72,
-                    hx + tilt * 0.7 + hw * 0.6, hy - hh * 0.42], fill=(60, 70, 80))
-    draw.line([(hx + tilt * 0.7 + hw * 0.25, hy - hh * 0.72),
-               (hx + tilt * 0.7 + hw * 0.6, hy - hh * 0.42)], fill=(200, 200, 200), width=1)
-    draw.ellipse([hx - s * 0.5, hy - s * 0.5, hx + hw + s * 0.7, hy + s * 0.2], fill=(204, 190, 164))
-    # dominant jagged fissure, deterministic zigzag
+    draw.rectangle([hx + tilt * 0.7 + hw * 0.22, hy - hh * 0.72,
+                    hx + tilt * 0.7 + hw * 0.58, hy - hh * 0.42], fill=(60, 70, 80))
+    draw.line([(hx + tilt * 0.7 + hw * 0.22, hy - hh * 0.72),
+               (hx + tilt * 0.7 + hw * 0.58, hy - hh * 0.42)], fill=(200, 200, 200), width=1)
+    # crack across the house wall
+    draw.line([(hx + hw * 0.5, hy - hh), (hx + hw * 0.42, hy - hh * 0.5), (hx + hw * 0.5, hy)],
+              fill=(80, 66, 52), width=2)
+    draw.ellipse([hx - s * 0.5, hy - s * 0.5, hx + hw + s * 0.7, hy + s * 0.2], fill=(206, 192, 166))
+    # dominant fissure tearing bottom open, dark with depth shading
     crack = []
-    x = x0 + w * 0.55
+    x = x0 + w * 0.52
     y = hy + 1
     crack.append((x, y))
     step = 0
@@ -364,14 +367,19 @@ def scene_quake(draw, box, params):
         x += (w * 0.05) if step % 2 == 0 else -(w * 0.04)
         step += 1
         crack.append((x, min(y, y1 - 3)))
-    draw.line(crack, fill=(30, 24, 18), width=6)
-    draw.line([(cxp + 3, cyp) for cxp, cyp in crack], fill=(70, 58, 44), width=1)
-    for sx2, sy2 in [(0.4, 0.75), (0.75, 0.8)]:
+    draw.line(crack, fill=(28, 22, 16), width=7)
+    draw.line([(cxp + 3, cyp) for cxp, cyp in crack], fill=(72, 60, 46), width=2)
+    for sx2, sy2 in [(0.38, 0.75), (0.78, 0.8)]:
         xx = x0 + w * sx2
         yy = hy + (y1 - hy) * 0.3
         pts2 = [(xx, yy), (xx + w * 0.06, yy + 5), (xx + w * 0.03, yy + 10)]
         draw.line(pts2, fill=(50, 40, 30), width=2)
-    for i, (fx, fy) in enumerate([(0.62, 0.2), (0.7, 0.34), (0.55, 0.42)]):
+    # car tipped into the fissure edge, small and unmistakable
+    cx2 = x0 + w * 0.6
+    cy2 = hy + (y1 - hy) * 0.32
+    draw.polygon([(cx2, cy2), (cx2 + s * 0.9, cy2 + s * 0.18), (cx2 + s * 0.82, cy2 + s * 0.5),
+                  (cx2 + s * 0.05, cy2 + s * 0.32)], fill=(170, 60, 50))
+    for i, (fx, fy) in enumerate([(0.66, 0.18), (0.72, 0.3), (0.58, 0.4)]):
         dx = x0 + w * fx
         dy = y0 + (hy - y0) * fy + (hy - y0) * 0.5
         sz = 3 + (i % 2) * 2

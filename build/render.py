@@ -144,7 +144,7 @@ def render(data_path, out_path):
         dr.rectangle([x0, y0, x1, y1], fill=CARD, outline=LINE, width=1)
         pad = 5
         cw = x1 - x0 - 2 * pad
-        scene_h = (y1 - y0) * (0.38 if big_card else 0.31)
+        scene_h = (y1 - y0) * (0.38 if big_card else 0.24)
         scene_box = (x0 + 1, y0 + 1, x1 - 1, y0 + 1 + scene_h)
         fn = SCENES.get(story["scene_type"], SCENES["parliament"])
         sw, sh = int(scene_box[2] - scene_box[0]), int(scene_box[3] - scene_box[1])
@@ -192,8 +192,10 @@ def render(data_path, out_path):
         dr.rounded_rectangle([x1 - bw - pad, yy - 1, x1 - pad, yy + ts + 2], 4, fill=bcol)
         dr.text((x1 - bw - pad + 4, yy + 1), bd, font=f_b, fill=(252, 250, 244))
         yy += ts + 4
-        dr.text((x0 + pad, yy), story["region"].upper(), font=font(F_SANS_R, 8), fill=GREY)
-        yy += 10 if big_card else 9
+        # skip the grey region echo line on small cards — the coloured tag already carries it
+        if big_card:
+            dr.text((x0 + pad, yy), story["region"].upper(), font=font(F_SANS_R, 8), fill=GREY)
+            yy += 10
         # headline, shrinking until it fits two lines
         fh = font(F_SERIF_B, hs)
         lines = wrap(dr, story["headline"], fh, cw)
@@ -209,36 +211,41 @@ def render(data_path, out_path):
         # footer zone pinned to the card's bottom: why-line then outlets
         foot_h = int((ws2 + 4) + (osz + 5) + 6)
         body_bottom = y1 - pad - foot_h
-        # body: shrink the font until the full text fits — never cut mid-sentence
+        # body: shrink the font until the full text fits above the footer — never overlap it
         bsx = bs
-        fb = font(F_SERIF_R, bsx)
         blines = []
-        for _try in range(6):
+        leading = 0
+        fitted = False
+        for _try in range(8):
+            fb = font(F_SERIF_R, bsx)
             leading = int(bsx * (1.22 if big_card else 1.14))
-            # one line of slack so the last body line never touches the footer
             maxlines = max(0, int((body_bottom - yy - 2) / leading))
             blines = wrap(dr, story["body"], fb, cw)
             if len(blines) <= maxlines:
+                fitted = True
                 break
             bsx -= 0.5
             if bsx < 7:
-                bsx = 7
-                fb = font(F_SERIF_R, bsx)
-                leading = int(bsx * 1.12)
-                maxlines = max(1, int((body_bottom - yy) / leading))
-                blines = wrap(dr, story["body"], fb, cw)
-                if len(blines) > maxlines:
-                    blines = blines[:maxlines]
-                    last = blines[-1]
-                    while dr.textlength(last + "…", font=fb) > cw and len(last) > 4:
-                        last = last[:-1]
-                    last = last.rstrip()
-                    if " " in last:
-                        last = last[: last.rindex(" ")].rstrip(" ,;:—–-")
-                    blines[-1] = last + "…"
                 break
+        if not fitted:
+            bsx = 7
             fb = font(F_SERIF_R, bsx)
+            leading = int(bsx * 1.12)
+            maxlines = max(1, int((body_bottom - yy - 2) / leading))
+            blines = wrap(dr, story["body"], fb, cw)
+            if len(blines) > maxlines:
+                blines = blines[:maxlines]
+                last = blines[-1]
+                while dr.textlength(last + "…", font=fb) > cw and len(last) > 4:
+                    last = last[:-1]
+                last = last.rstrip()
+                if " " in last:
+                    last = last[: last.rindex(" ")].rstrip(" ,;:—–-")
+                blines[-1] = last + "…"
+        # hard clip: never draw a line that would cross into the footer zone
         for ln in blines:
+            if yy + leading > body_bottom + 2:
+                break
             dr.text((x0 + pad, yy), ln, font=fb, fill=(48, 46, 44))
             yy += leading
         # why it matters, one line, then outlets
