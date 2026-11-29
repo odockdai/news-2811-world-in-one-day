@@ -143,7 +143,7 @@ def scene_missiles(draw, box, params):
 
 
 def scene_chart_down(draw, box, params):
-    """Red descending candlesticks with a bold arrow — a market slide."""
+    """A falling bitcoin token dragging a red chart down — the slide under $60K."""
     x0, y0, x1, y1 = box
     _panel(draw, box, (248, 246, 238), (240, 236, 226), 0.99)
     w = x1 - x0
@@ -151,23 +151,42 @@ def scene_chart_down(draw, box, params):
     for i in range(1, 4):
         gy = y0 + h * i / 4
         draw.line([(x0 + 4, gy), (x1 - 4, gy)], fill=(220, 216, 205), width=1)
+    # descending red candlesticks, mostly red with rare small green
     n = 9
     cw = (w - 16) / n
-    price = 0.22
+    price = 0.2
     for i in range(n):
         cx = x0 + 8 + i * cw + cw / 2
         top = y0 + h * price
         drop = h * (0.05 + (i % 3) * 0.03)
-        col = (190, 50, 44) if i % 4 != 2 else (60, 130, 80)
+        col = (192, 52, 46) if i % 4 != 2 else (70, 132, 84)
         enddrop = drop if col[0] > 100 else -drop * 0.7
         draw.line([(cx, top - 4), (cx, top + abs(enddrop) + 4)], fill=col, width=1)
         yy0, yy1 = sorted([top, top + enddrop])
         draw.rectangle([cx - cw * 0.28, yy0, cx + cw * 0.28, max(yy1, yy0 + 1)], fill=col)
         price += 0.052 + (i % 2) * 0.014
-    ax0, ay0 = x0 + w * 0.5, y0 + h * 0.18
-    ax1, ay1 = x0 + w * 0.88, y0 + h * 0.68
+    # big orange bitcoin token tumbling at the front-left, tilted
+    bx, by = x0 + w * 0.2, y0 + h * 0.42
+    br = min(w, h) * 0.3
+    draw.ellipse([bx - br, by - br, bx + br, by + br], fill=(240, 158, 32),
+                 outline=(190, 118, 20), width=3)
+    draw.ellipse([bx - br * 0.8, by - br * 0.8, bx + br * 0.8, by + br * 0.8],
+                 fill=(247, 176, 62))
+    from PIL import ImageFont as _IF
+    bfp = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+    bf = _IF.truetype(bfp, int(br * 1.1))
+    bt = "₿"
+    twd = draw.textlength(bt, font=bf)
+    draw.text((bx - twd / 2, by - br * 0.62), bt, font=bf, fill=(252, 244, 228))
+    # crack across the token
+    draw.line([(bx - br * 0.1, by - br), (bx + br * 0.08, by - br * 0.2),
+               (bx - br * 0.06, by + br * 0.5), (bx + br * 0.1, by + br)],
+              fill=(150, 92, 16), width=3)
+    # bold red arrow driving down past the token
+    ax0, ay0 = x0 + w * 0.42, y0 + h * 0.2
+    ax1, ay1 = x0 + w * 0.9, y0 + h * 0.7
     draw.line([(ax0, ay0), (ax1, ay1)], fill=(190, 50, 44), width=5)
-    draw.polygon([(ax1, ay1), (ax1 - 12, ay1 - 2), (ax1 - 3, ay1 - 12)], fill=(190, 50, 44))
+    draw.polygon([(ax1, ay1), (ax1 - 13, ay1 - 2), (ax1 - 3, ay1 - 13)], fill=(190, 50, 44))
 
 
 def scene_chart_up(draw, box, params):

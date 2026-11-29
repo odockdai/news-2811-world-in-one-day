@@ -120,7 +120,7 @@
    "pin": {"lat": 40.7, "lon": -74.0}},
   {"num": 13, "region": "AFRICA", "field": "ECONOMY", "city": "JOHANNESBURG", "badge": "OFFICIAL",
    "headline": "S&P lifts South Africa to a nine-year high",
-   "body": "S&P raises the rating to BB+ with a stable outlook, the second upgrade in a year and the highest grade since 2017, citing debt peaking at 74.6% of GDP; the rand posts its strongest week of the year.",
+   "body": "S&P raises the rating to BB+ with a stable outlook, the second upgrade in a year and the highest since 2017, citing debt peaking at 74.6% of GDP.",
    "why": "Two decades of downgrades now firmly reversed",
    "outlets": "S&P · Reuters · Bloomberg", "scene_type": "chart_up", "scene_params": {},
    "scene_caption": "BB+ — HIGHEST SINCE 2017",
