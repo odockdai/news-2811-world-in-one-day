@@ -1,0 +1,557 @@
+{
+ "date_line": "Saturday 28 November 2026",
+ "top_left": "THE DAY'S NEWS, WORLDWIDE",
+ "top_right_template": "{n_stories} STORIES · {n_regions} REGIONS · {n_fields} FIELDS · EVERY ONE FROM SATURDAY 28 NOVEMBER 2026",
+ "subheadline": "Taiwan votes nuclear back · Afghan school blast kills 10 children · Bitcoin slides under $60,000",
+ "region_counts": {
+  "EUROPE": 9,
+  "MIDDLE EAST": 6,
+  "AFRICA": 7,
+  "SOUTH ASIA": 2,
+  "EAST ASIA": 2,
+  "SE ASIA": 2,
+  "OCEANIA": 2,
+  "N. AMERICA": 6,
+  "LATIN AMERICA": 3,
+  "WORLD": 3,
+  "SPACE": 1
+ },
+ "timeline": [
+  {
+   "time": "01:20",
+   "label": "Taiwan count final"
+  },
+  {
+   "time": "05:30",
+   "label": "Kunar school blast"
+  },
+  {
+   "time": "06:30",
+   "label": "Riyadh missile alert"
+  },
+  {
+   "time": "13:15",
+   "label": "Kamchatka M6.7"
+  },
+  {
+   "time": "13:30",
+   "label": "Macy's steps off"
+  },
+  {
+   "time": "16:20",
+   "label": "Tiangong handover"
+  },
+  {
+   "time": "20:00",
+   "label": "Libertadores final"
+  },
+  {
+   "time": "21:35",
+   "label": "BTC near $59.5K"
+  }
+ ],
+ "numbers": [
+  {
+   "value": "7.43M",
+   "label": "yes votes for nuclear power in Taiwan"
+  },
+  {
+   "value": "21",
+   "label": "killed at the Moe Bye wedding, 5 of them children"
+  },
+  {
+   "value": "$5.78bn",
+   "label": "record November ETF outflows"
+  },
+  {
+   "value": "1,246",
+   "label": "drones Moscow claims it downed overnight"
+  },
+  {
+   "value": "12,021",
+   "label": "Ebola cases in DRC; 5,904 dead"
+  }
+ ],
+ "stories_big": [
+  {
+   "num": 1,
+   "region": "EAST ASIA",
+   "field": "ELECTION",
+   "city": "TAIPEI",
+   "badge": "OFFICIAL",
+   "headline": "Taiwan backs nuclear power as voting splits the island",
+   "body": "The referendum to restart nuclear power passes 7.43m to 4.56m, ending the phase-out — even as the anti-nuclear DPP wins 10 of 22 mayoralties, its best in a decade.",
+   "why": "Energy policy turns while Beijing watches a split island",
+   "outlets": "CEC · Focus Taiwan · AP",
+   "scene_type": "election",
+   "scene_params": {},
+   "scene_caption": "7.43M YES — NUCLEAR BACK",
+   "pin": {
+    "lat": 23.7,
+    "lon": 121.0
+   }
+  },
+  {
+   "num": 2,
+   "region": "SE ASIA",
+   "field": "WAR",
+   "city": "MOE BYE",
+   "badge": "REPORTED",
+   "headline": "Junta jet bombs a wedding, killing 21",
+   "body": "A midday strike on a wedding venue in Moe Bye, on the Shan-Karenni border, kills 21 including five children and wounds 40; a second bomb falls as rescuers arrive, witnesses tell reporters.",
+   "why": "30+ dead in one day, a week after the genocide ruling",
+   "outlets": "AFP · BBC · Al Jazeera",
+   "scene_type": "war",
+   "scene_params": {},
+   "scene_caption": "21 DEAD AT A WEDDING",
+   "pin": {
+    "lat": 19.6,
+    "lon": 97.2
+   }
+  },
+  {
+   "num": 3,
+   "region": "MIDDLE EAST",
+   "field": "CONFLICT",
+   "city": "RIYADH",
+   "badge": "OFFICIAL",
+   "headline": "Saudi downs five Houthi missiles in a day",
+   "body": "The coalition intercepts a cruise missile bound for Riyadh and four ballistics over the south as the Houthis claim hits on the airport, the Jazan refinery and two power stations.",
+   "why": "Energy infrastructure is now the front line",
+   "outlets": "Coalition · Arab News · Reuters",
+   "scene_type": "missiles",
+   "scene_params": {},
+   "scene_caption": "5 MISSILES DOWNED IN A DAY",
+   "pin": {
+    "lat": 24.6,
+    "lon": 46.7
+   }
+  },
+  {
+   "num": 4,
+   "region": "WORLD",
+   "field": "MARKETS",
+   "city": "NEW YORK",
+   "badge": "OFFICIAL",
+   "headline": "Bitcoin slides under $60,000",
+   "body": "BTC trades near $59.5K as $412m in leveraged longs are liquidated in 24 hours; November's ETF outflows hit a record $5.78bn, and fear gauges sit at extreme fear for a 16th day.",
+   "why": "Half its October 2025 peak of $126K is gone",
+   "outlets": "CoinGecko · Farside · CoinGlass",
+   "scene_type": "chart_down",
+   "scene_params": {},
+   "scene_caption": "$5.78BN ETF EXODUS",
+   "pin": {
+    "lat": 40.7,
+    "lon": -74.0
+   }
+  },
+  {
+   "num": 5,
+   "region": "EUROPE",
+   "field": "WAR",
+   "city": "MOSCOW · KYIV",
+   "badge": "CLAIM",
+   "headline": "Moscow says it downed 1,246 drones in a night",
+   "body": "The ministry claims 1,246 drones downed, 460-plus toward Moscow, closing airports; Kyiv hits the Novoshakhtinsk refinery as Russian drones strike back by day.",
+   "why": "Both sides' biggest drone night yet",
+   "outlets": "Kyiv Independent · AP · RFE",
+   "scene_type": "drones",
+   "scene_params": {},
+   "scene_caption": "1,246 DRONES — MOSCOW'S CLAIM",
+   "pin": {
+    "lat": 55.7,
+    "lon": 37.6
+   }
+  },
+  {
+   "num": 6,
+   "region": "AFRICA",
+   "field": "HEALTH",
+   "city": "KINSHASA · KAMPALA",
+   "badge": "OFFICIAL",
+   "headline": "Ebola passes 12,000 cases as vaccine race opens",
+   "body": "DRC's Bundibugyo outbreak reaches 12,021 confirmed cases — a 49% fatality rate — as Uganda launches Africa's first mRNA vaccine trial and ring trials prepare in the epicentre.",
+   "why": "Second-worst Ebola outbreak ever recorded",
+   "outlets": "WHO · AFP · UVRI",
+   "scene_type": "health",
+   "scene_params": {},
+   "scene_caption": "12,021 CASES · 49% FATALITY",
+   "pin": {
+    "lat": 0.5,
+    "lon": 25.0
+   }
+  },
+  {
+   "num": 7,
+   "region": "OCEANIA",
+   "field": "ELECTION",
+   "city": "MELBOURNE",
+   "badge": "OFFICIAL",
+   "headline": "Wilson's blue landslide ends 12 Labor years",
+   "body": "Jess Wilson, 36, becomes Victoria's first popularly elected female premier as the Coalition sweeps Labor to as few as single-digit seats; the premier loses his own seat, a first since 1945.",
+   "why": "Greens and One Nation circle the opposition benches",
+   "outlets": "ABC · SMH · Nine",
+   "scene_type": "parliament",
+   "scene_params": {},
+   "scene_caption": "LABOR OUT AFTER 12 YEARS",
+   "pin": {
+    "lat": -37.8,
+    "lon": 145.0
+   }
+  },
+  {
+   "num": 8,
+   "region": "EUROPE",
+   "field": "PROTEST",
+   "city": "PARIS",
+   "badge": "CONFIRMED",
+   "headline": "44,500 march in France against gender violence",
+   "body": "Saturday marches fill Paris and dozens of cities on the movement's tenth anniversary, with sister protests in Rome and Vienna, as femicide counts and budget rows press the government.",
+   "why": "The street test of a winter of discontent",
+   "outlets": "AFP · Franceinfo · ANSA",
+   "scene_type": "protest",
+   "scene_params": {},
+   "scene_caption": "44,500 MARCH IN FRANCE",
+   "pin": {
+    "lat": 48.9,
+    "lon": 2.35
+   }
+  },
+  {
+   "num": 9,
+   "region": "LATIN AMERICA",
+   "field": "DISASTER",
+   "city": "PIURA",
+   "badge": "ONGOING",
+   "headline": "El Niño floods put Peru and Ecuador on red alert",
+   "body": "A third day of record rain — 143mm in Piura — bursts rivers across the north; Ecuador's toll since August reaches 34 dead with 400 rescued this week, and red alerts run through Monday.",
+   "why": "A 'mega Niño' now forecast into February",
+   "outlets": "SENAMHI · El Comercio · AFP",
+   "scene_type": "flood",
+   "scene_params": {},
+   "scene_caption": "RED ALERT, THIRD DAY OF RAIN",
+   "pin": {
+    "lat": -5.2,
+    "lon": -80.6
+   }
+  },
+  {
+   "num": 10,
+   "region": "N. AMERICA",
+   "field": "DISASTER",
+   "city": "CALIFORNIA",
+   "badge": "CONFIRMED",
+   "headline": "Magnitude-5.0 quake rattles Los Angeles",
+   "body": "A morning quake near Manhattan Beach, the strongest in Southern California since 2014, sends dozens of aftershocks through the basin; damage is minor, with inspections at LAX.",
+   "why": "A warning shot on a quiet fault system",
+   "outlets": "USGS · LA Times · AP",
+   "scene_type": "quake",
+   "scene_params": {},
+   "scene_caption": "M5.0 — STRONGEST SINCE 2014",
+   "pin": {
+    "lat": 33.9,
+    "lon": -118.4
+   }
+  },
+  {
+   "num": 11,
+   "region": "N. AMERICA",
+   "field": "CULTURE",
+   "city": "NEW YORK",
+   "badge": "OFFICIAL",
+   "headline": "Macy's 100th parade finally marches",
+   "body": "Postponed for the first time in its history by the Thanksgiving storm, the centenary parade steps off Saturday morning with LL Cool J and Queen Latifah leading the bill under clearing skies.",
+   "why": "A centenary salvaged in 48 hours",
+   "outlets": "AP · BBC · NBC",
+   "scene_type": "parade",
+   "scene_params": {},
+   "scene_caption": "100TH PARADE, TWO DAYS LATE",
+   "pin": {
+    "lat": 40.75,
+    "lon": -73.99
+   }
+  },
+  {
+   "num": 12,
+   "region": "SOUTH ASIA",
+   "field": "DISASTER",
+   "city": "ASADABAD",
+   "badge": "CONFIRMED",
+   "headline": "School blast kills 10 children in Kunar",
+   "body": "A mining depot of explosives beside a middle school in Asadabad detonates at 10am, killing ten and wounding 110, most of them children; officials blame negligence as UNICEF deploys medics.",
+   "why": "The worst school disaster of the Afghan year",
+   "outlets": "AP · BBC · Al Jazeera",
+   "scene_type": "school",
+   "scene_params": {},
+   "scene_caption": "10 DEAD, 110 HURT AT SCHOOL",
+   "pin": {
+    "lat": 34.87,
+    "lon": 71.15
+   }
+  },
+  {
+   "num": 13,
+   "region": "AFRICA",
+   "field": "ECONOMY",
+   "city": "JOHANNESBURG",
+   "badge": "OFFICIAL",
+   "headline": "S&P lifts South Africa to a nine-year high",
+   "body": "S&P raises the sovereign rating to BB+ with a stable outlook — the second upgrade in a year and the highest grade since 2017 — citing debt peaking at 74.6% of GDP; the rand posts its strongest week of the year.",
+   "why": "Two decades of downgrades now firmly reversed",
+   "outlets": "S&P · Reuters · Bloomberg",
+   "scene_type": "chart_up",
+   "scene_params": {},
+   "scene_caption": "BB+ — HIGHEST SINCE 2017",
+   "pin": {
+    "lat": -26.2,
+    "lon": 28.0
+   }
+  }
+ ],
+ "stories_list": [
+  {
+   "num": 14,
+   "region": "ZAPORIZHZHIA",
+   "text": "Nurse and driver die as a drone hits a hospital vehicle",
+   "outlet": "AP",
+   "rc": "EUROPE",
+   "fld": "WAR"
+  },
+  {
+   "num": 15,
+   "region": "NOVOSHAKHTINSK",
+   "text": "Ukraine hits the refinery again overnight, second strike in five days",
+   "outlet": "Bloomberg",
+   "rc": "EUROPE",
+   "fld": "WAR"
+  },
+  {
+   "num": 16,
+   "region": "NIZHYN",
+   "text": "Seven killed in a Russian strike on an enterprise in Chernihiv region",
+   "outlet": "DSNS",
+   "rc": "EUROPE",
+   "fld": "WAR"
+  },
+  {
+   "num": 17,
+   "region": "JAZAN",
+   "text": "Thursday's refinery strike killed a Nepali worker at the 400K bpd plant",
+   "outlet": "Arab News",
+   "rc": "MIDDLE EAST",
+   "fld": "CONFLICT"
+  },
+  {
+   "num": 18,
+   "region": "GAZA CITY",
+   "text": "MSF names two staff killed in a clinic strike; Israel says they were Hamas operatives",
+   "outlet": "BBC",
+   "rc": "MIDDLE EAST",
+   "fld": "CONFLICT"
+  },
+  {
+   "num": 19,
+   "region": "JERUSALEM",
+   "text": "Netanyahu offers Eisenkot first turn as PM in a rotation deal",
+   "outlet": "Haaretz",
+   "rc": "MIDDLE EAST",
+   "fld": "POLITICS"
+  },
+  {
+   "num": 20,
+   "region": "TIANGONG",
+   "text": "Shenzhou-24 crew takes over the station; Pakistani astronaut to ride home",
+   "outlet": "Xinhua",
+   "rc": "SPACE",
+   "fld": "SCIENCE"
+  },
+  {
+   "num": 21,
+   "region": "HICKS BAY",
+   "text": "Magnitude-5.5 offshore quake near New Zealand's North Island; no tsunami threat",
+   "outlet": "USGS",
+   "rc": "OCEANIA",
+   "fld": "DISASTER"
+  },
+  {
+   "num": 22,
+   "region": "GENEVA",
+   "text": "WHO keeps Ebola a global emergency; 94 attacks on health care verified in DRC",
+   "outlet": "WHO",
+   "rc": "WORLD",
+   "fld": "HEALTH"
+  },
+  {
+   "num": 23,
+   "region": "NAIROBI",
+   "text": "Mackenzie guilty of the manslaughter of 123 followers; sentencing to come",
+   "outlet": "BBC",
+   "rc": "AFRICA",
+   "fld": "JUSTICE"
+  },
+  {
+   "num": 24,
+   "region": "ABUJA",
+   "text": "Gang kills 14 in a Niger state village raid; air force repels a second attack",
+   "outlet": "Premium Times",
+   "rc": "AFRICA",
+   "fld": "CRIME"
+  },
+  {
+   "num": 25,
+   "region": "HARARE",
+   "text": "Zimbabwe cuts its policy rate 2.5 points to 25%, third cut since June",
+   "outlet": "RBZ",
+   "rc": "AFRICA",
+   "fld": "ECONOMY"
+  },
+  {
+   "num": 26,
+   "region": "GULF OF ADEN",
+   "text": "Gunmen board the UAE-owned MV Marsa Virgo, then leave; crew safe",
+   "outlet": "UKMTO",
+   "rc": "MIDDLE EAST",
+   "fld": "CRIME"
+  },
+  {
+   "num": 27,
+   "region": "MEXICO CITY",
+   "text": "First winter storm floods roads overnight; orange alert in 16 boroughs",
+   "outlet": "El Universal",
+   "rc": "N. AMERICA",
+   "fld": "DISASTER"
+  },
+  {
+   "num": 28,
+   "region": "MONTEVIDEO",
+   "text": "Palmeiras win the Copa Libertadores 1-0; Sosa sinks Estudiantes",
+   "outlet": "AP",
+   "rc": "LATIN AMERICA",
+   "fld": "SPORT"
+  },
+  {
+   "num": 29,
+   "region": "CARACAS",
+   "text": "Venezuela's oil shipments to the US rebound to 734K bpd as China exports halt",
+   "outlet": "Reuters",
+   "rc": "LATIN AMERICA",
+   "fld": "TRADE"
+  },
+  {
+   "num": 30,
+   "region": "OTTAWA",
+   "text": "Over a thousand press Carney to enforce the Canada Health Act",
+   "outlet": "CBC",
+   "rc": "N. AMERICA",
+   "fld": "PROTEST"
+  },
+  {
+   "num": 31,
+   "region": "WASHINGTON",
+   "text": "Hackers breach the Air Force's Cloud One platform; Cyber Command assessing",
+   "outlet": "Reuters",
+   "rc": "N. AMERICA",
+   "fld": "SECURITY"
+  },
+  {
+   "num": 32,
+   "region": "THE HAGUE",
+   "text": "Sea-law tribunal votes 18-3 against halting Falklands oil drilling",
+   "outlet": "UN News",
+   "rc": "WORLD",
+   "fld": "LAW"
+  },
+  {
+   "num": 33,
+   "region": "KAMCHATKA",
+   "text": "Magnitude-6.7 deep quake off Russia's Kamchatka; no damage reported",
+   "outlet": "USGS",
+   "rc": "EAST ASIA",
+   "fld": "DISASTER"
+  },
+  {
+   "num": 34,
+   "region": "MADRID",
+   "text": "Election eve: PP+Vox poll near a majority as Spain votes Sunday",
+   "outlet": "Reuters",
+   "rc": "EUROPE",
+   "fld": "ELECTION"
+  },
+  {
+   "num": 35,
+   "region": "MANCHESTER",
+   "text": "Brentford stun Manchester United 4-0 at Old Trafford, first since 1937",
+   "outlet": "Sky Sports",
+   "rc": "EUROPE",
+   "fld": "SPORT"
+  },
+  {
+   "num": 36,
+   "region": "KHARTOUM",
+   "text": "Al-Burhan accuses four neighbours of backing the RSF and vows retaliation",
+   "outlet": "Sudan Tribune",
+   "rc": "AFRICA",
+   "fld": "WAR"
+  },
+  {
+   "num": 37,
+   "region": "DILI",
+   "text": "Timor-Leste marks 51 years since the 1975 independence proclamation",
+   "outlet": "Presidency",
+   "rc": "SE ASIA",
+   "fld": "MEMORIAL"
+  },
+  {
+   "num": 38,
+   "region": "TIRANA",
+   "text": "Independence Day student protest turns violent; riot police clash with crowds",
+   "outlet": "Al Jazeera",
+   "rc": "EUROPE",
+   "fld": "PROTEST"
+  },
+  {
+   "num": 39,
+   "region": "LAGOS",
+   "text": "Senator Idiat Adebule, Lagos West, dies at 56 a day after her birthday",
+   "outlet": "Premium Times",
+   "rc": "AFRICA",
+   "fld": "POLITICS"
+  },
+  {
+   "num": 40,
+   "region": "DOHA",
+   "text": "Russell takes Qatar pole in a Mercedes front-row lockout; Verstappen only P6",
+   "outlet": "F1",
+   "rc": "MIDDLE EAST",
+   "fld": "SPORT"
+  },
+  {
+   "num": 41,
+   "region": "BHOPAL",
+   "text": "India's women beat China 3-1 for a third straight Asian hockey title",
+   "outlet": "The Hindu",
+   "rc": "SOUTH ASIA",
+   "fld": "SPORT"
+  },
+  {
+   "num": 42,
+   "region": "MANSFIELD",
+   "text": "Canada beat Panama 4-0 to qualify for the 2027 Women's World Cup",
+   "outlet": "Concacaf",
+   "rc": "N. AMERICA",
+   "fld": "SPORT"
+  },
+  {
+   "num": 43,
+   "region": "STOCKHOLM",
+   "text": "Saab lands a €450m order for Giraffe radars from Ukraine's armed forces",
+   "outlet": "Reuters",
+   "rc": "EUROPE",
+   "fld": "TRADE"
+  }
+ ],
+ "datecheck_earlier": "US midterm results Nov 3 · Xi-Trump-Putin trilateral Nov 19 · COP31 collapse Nov 22 · NZ final count Fri 27 · Pacific Archer strike Thu 27 · Jazan refinery hit Thu 26 · Mackenzie verdict Fri 27",
+ "datecheck_future": "Spain votes Sun 29 · Qatar Grand Prix Sun 29 · CRS-25 cargo launch Sun 29 · EU hybrid-CO2 rules due Sun 29 · India special session Mon 30 · DRC ring-vaccine trials Mon 30",
+ "footer_note": "All 43 stories: Sat 28 Nov 2026, UTC. Drawn scenes, not photos.",
+ "legend": "DONE — confirmed event, officials or several wires · REPORT — a single outlet · SAID — one side's claim · ONGOING — still unfolding"
+}
