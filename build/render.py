@@ -154,13 +154,14 @@ def render(data_path, out_path):
             fn(sdr, (0, 0, sw, sh), story.get("scene_params", {}))
             im.paste(sim, (int(scene_box[0]), int(scene_box[1])))
         dr.line([(x0, y0 + 1 + scene_h), (x1, y0 + 1 + scene_h)], fill=LINE, width=1)
-        # in-scene caption strip: the story's key number, winzuraa-style
+        # in-scene caption strip overlays the scene's bottom edge without shrinking it:
+        # a dark translucent-style band painted over the lowest rows of the art itself
         cap = story.get("scene_caption")
         if cap:
             f_cap = font(F_SANS_B, 12 if big_card else 10)
             cwcap = dr.textlength(cap, font=f_cap)
             capx = x0 + 1 + (sw - cwcap) / 2
-            ch = 16 if big_card else 13
+            ch = 15 if big_card else 12
             capy = y0 + 1 + scene_h - ch
             dr.rectangle([x0 + 1, capy, x1 - 1, y0 + 1 + scene_h], fill=(20, 24, 30))
             dr.text((capx, capy + (2 if big_card else 1)), cap, font=f_cap, fill=(250, 244, 225))

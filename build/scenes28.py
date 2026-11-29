@@ -51,9 +51,10 @@ def _cityline(draw, x0, ybase, x1, col, hmin=8, hmax=30, w=7):
 
 
 def scene_election(draw, box, params):
-    """Ballot box with a vote being cast, Taipei-101-style tower behind, big check."""
+    """Ballot box seen at an angle — wide side face and bright narrow front —
+    so it reads as a box, not a slab. Taipei-101-style tower, big green check."""
     x0, y0, x1, y1 = box
-    gy = _panel(draw, box, (206, 222, 236), (230, 232, 226), 0.72)
+    gy = _panel(draw, box, (206, 222, 236), (228, 230, 224), 0.72)
     w = x1 - x0
     s = w / 10
     # city backdrop, pale
@@ -69,27 +70,42 @@ def scene_election(draw, box, params):
                        fill=(110, 130, 140))
     draw.polygon([(bx + s * 0.35 - 2, gy - th), (bx + s * 0.35, gy - th - seg * 0.9),
                   (bx + s * 0.35 + 2, gy - th)], fill=(110, 130, 140))
-    # ballot box front-left, bold red with dark rim and visible slot
-    bw, bh = s * 2.3, s * 1.55
-    bxx, byy = x0 + w * 0.1, gy
-    draw.rectangle([bxx, byy - bh, bxx + bw, byy], fill=(186, 56, 48), outline=(120, 34, 30), width=2)
-    draw.rectangle([bxx - 4, byy - bh - 9, bxx + bw + 4, byy - bh], fill=(146, 42, 36))
-    draw.rectangle([bxx + bw / 2 - 13, byy - bh - 9, bxx + bw / 2 + 13, byy - bh - 4],
-                   fill=(28, 26, 26))
-    # ballot paper sliding in, white and tilted
-    draw.polygon([(bxx + bw / 2 - 11, byy - bh - 9), (bxx + bw / 2 + 11, byy - bh - 9),
-                  (bxx + bw / 2 + 9, byy - bh - 30), (bxx + bw / 2 - 9, byy - bh - 30)],
+    # ballot box: dark red body seen slightly from the side, one flat slab
+    bw, bh = s * 2.3, s * 1.5
+    bxx, byy = x0 + w * 0.07, gy
+    # side face hint (darker strip on the left)
+    draw.polygon([(bxx, byy - bh * 0.85), (bxx + bw * 0.18, byy - bh),
+                  (bxx + bw * 0.18, byy), (bxx, byy)], fill=(150, 44, 38))
+    draw.rectangle([bxx + bw * 0.18, byy - bh, bxx + bw, byy], fill=(196, 60, 50),
+                   outline=(120, 34, 30), width=1)
+    # top plane
+    draw.polygon([(bxx, byy - bh * 0.85), (bxx + 5, byy - bh - 9),
+                  (bxx + bw + 5, byy - bh - 9), (bxx + bw, byy - bh)],
+                 fill=(146, 42, 36))
+    slot_x = bxx + bw * 0.6
+    draw.rectangle([slot_x - 13, byy - bh - 11, slot_x + 13, byy - bh - 5],
+                   fill=(26, 24, 24))
+    # ballot paper sliding into the slot, with ruled lines
+    draw.polygon([(slot_x - 10, byy - bh - 11), (slot_x + 10, byy - bh - 11),
+                  (slot_x + 8, byy - bh - 33), (slot_x - 8, byy - bh - 33)],
                  fill=(253, 251, 244), outline=(150, 146, 138))
-    draw.line([(bxx + bw / 2 - 6, byy - bh - 16), (bxx + bw / 2 + 6, byy - bh - 16)],
+    draw.line([(slot_x - 5, byy - bh - 19), (slot_x + 5, byy - bh - 19)],
               fill=(120, 120, 115), width=1)
-    draw.line([(bxx + bw / 2 - 6, byy - bh - 21), (bxx + bw / 2 + 5, byy - bh - 21)],
+    draw.line([(slot_x - 5, byy - bh - 24), (slot_x + 4, byy - bh - 24)],
               fill=(120, 120, 115), width=1)
-    # bold green check floating right of the box
-    cxp, cyp = x0 + w * 0.47, y0 + (gy - y0) * 0.35
-    draw.line([(cxp - s * 0.45, cyp), (cxp - s * 0.08, cyp + s * 0.42)],
-              fill=(26, 132, 74), width=7)
-    draw.line([(cxp - s * 0.08, cyp + s * 0.42), (cxp + s * 0.7, cyp - s * 0.52)],
-              fill=(26, 132, 74), width=7)
+    # bold white VOTE letters down the front face
+    from PIL import ImageFont as _IF
+    vfp = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+    vf = _IF.truetype(vfp, int(max(10, bh * 0.4)))
+    vt = "VOTE"
+    vx = bxx + bw * 0.18 + (bw * 0.82 - draw.textlength(vt, font=vf)) / 2
+    draw.text((vx, byy - bh * 0.72), vt, font=vf, fill=(252, 248, 238))
+    # bold green check floating right of the box, big enough to read at 300px
+    cxp, cyp = x0 + w * 0.5, y0 + (gy - y0) * 0.32
+    draw.line([(cxp - s * 0.5, cyp), (cxp - s * 0.08, cyp + s * 0.48)],
+              fill=(26, 132, 74), width=8)
+    draw.line([(cxp - s * 0.08, cyp + s * 0.48), (cxp + s * 0.82, cyp - s * 0.58)],
+              fill=(26, 132, 74), width=8)
 
 
 def scene_war(draw, box, params):
@@ -263,22 +279,26 @@ def scene_parliament(draw, box, params):
 
 
 def scene_protest(draw, box, params):
-    """Dense marching crowd with big placards — unmistakably a street protest."""
+    """Dense marching crowd with big placards — composed wide for shallow boxes."""
     x0, y0, x1, y1 = box
     w = x1 - x0
+    h = y1 - y0
     s = w / 10
-    hy = _panel(draw, box, (206, 200, 188), (150, 144, 134), 0.62)
+    # horizon adapts to shallow boxes: keep the crowd readable even at 24% card height
+    hy = _panel(draw, box, (206, 200, 188), (150, 144, 134), 0.6)
+    shallow = (y1 - y0) < s * 2.2
+    ph = s * 0.78 if not shallow else s * 0.62
+    pw = s * 1.15
     for i, (fx, col, mark) in enumerate([(0.08, (250, 246, 238), 1), (0.3, (178, 52, 46), 0),
                                          (0.5, (250, 246, 238), 1), (0.68, (30, 60, 110), 0),
                                          (0.85, (250, 246, 238), 1)]):
         bx = x0 + w * fx
-        by = y0 + (hy - y0) * (0.08 + (i % 2) * 0.1)
-        pw, ph = s * 1.15, s * 0.78
+        by = y0 + 2 + (i % 2) * 2
         draw.line([(bx + pw / 2, by + ph), (bx + pw / 2, hy + 6)], fill=(60, 56, 50), width=3)
         draw.rectangle([bx, by, bx + pw, by + ph], fill=col, outline=(30, 28, 26), width=2)
-        if mark:
+        if mark and ph > s * 0.5:
             cxm, cym = bx + pw / 2, by + ph / 2
-            r = ph * 0.32
+            r = ph * 0.3
             draw.ellipse([cxm - r, cym - r, cxm + r, cym + r], outline=(190, 40, 36), width=3)
             draw.line([(cxm - r * 0.7, cym - r * 0.7), (cxm + r * 0.7, cym + r * 0.7)],
                       fill=(190, 40, 36), width=3)
