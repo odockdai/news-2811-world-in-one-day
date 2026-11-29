@@ -296,26 +296,28 @@ def scene_health(draw, box, params):
 
 
 def scene_parliament(draw, box, params):
-    """Hemicycle seat chart swept by one colour — a landslide."""
+    """Hemicycle seat chart swept blue — a landslide — sized to fit shallow scenes."""
     x0, y0, x1, y1 = box
     _panel(draw, box, (240, 238, 230), (232, 228, 218), 0.99)
     w = x1 - x0
     h = y1 - y0
-    cx, cy = x0 + w / 2, y1 - 4
-    rows = [(0.34, 8), (0.52, 12), (0.7, 16), (0.88, 20)]
-    R = min(w * 0.44, h * 0.85)
+    cx = x0 + w / 2
+    cy = y1 + h * 0.28  # centre below the floor so the arc crowns inside the scene
+    rows = [(0.42, 8), (0.62, 12), (0.82, 16), (1.0, 20)]
+    R = min(w * 0.46, h * 1.15)
     total = sum(cnt for _, cnt in rows)
     left_share = 0.64
     idx = 0
+    dot = max(2.2, h * 0.055)
     for ri, (rf, cnt) in enumerate(rows):
         r = R * rf
         for i in range(cnt):
             ang = math.pi - math.pi * i / (cnt - 1)
             x = cx - math.cos(ang) * r
-            y = cy - math.sin(ang) * r * 0.72
+            y = cy - math.sin(ang) * r * 0.7
             col = (40, 90, 170) if idx < total * left_share else (190, 60, 50)
             idx += 1
-            draw.ellipse([x - 2.6, y - 2.6, x + 2.6, y + 2.6], fill=col)
+            draw.ellipse([x - dot, y - dot, x + dot, y + dot], fill=col)
 
 
 def scene_protest(draw, box, params):
