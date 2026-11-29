@@ -296,28 +296,41 @@ def scene_health(draw, box, params):
 
 
 def scene_parliament(draw, box, params):
-    """Hemicycle seat chart swept blue — a landslide — sized to fit shallow scenes."""
+    """A big ballot box with a green check plus a blue seat-sweep — a landslide,
+    composed flat so it reads even in a shallow scene."""
     x0, y0, x1, y1 = box
     _panel(draw, box, (240, 238, 230), (232, 228, 218), 0.99)
     w = x1 - x0
     h = y1 - y0
     cx = x0 + w / 2
-    cy = y1 + h * 0.28  # centre below the floor so the arc crowns inside the scene
-    rows = [(0.42, 8), (0.62, 12), (0.82, 16), (1.0, 20)]
-    R = min(w * 0.46, h * 1.15)
-    total = sum(cnt for _, cnt in rows)
-    left_share = 0.64
-    idx = 0
-    dot = max(2.2, h * 0.055)
-    for ri, (rf, cnt) in enumerate(rows):
-        r = R * rf
-        for i in range(cnt):
-            ang = math.pi - math.pi * i / (cnt - 1)
-            x = cx - math.cos(ang) * r
-            y = cy - math.sin(ang) * r * 0.7
-            col = (40, 90, 170) if idx < total * left_share else (190, 60, 50)
-            idx += 1
-            draw.ellipse([x - dot, y - dot, x + dot, y + dot], fill=col)
+    cy = y0 + h / 2
+    # flat hemicycle arc across the lower half, coloured blue-sweep left to red right
+    R = w * 0.5
+    acy = y1 + h * 0.9  # deep centre so only the arc crown shows in the band
+    total = 40
+    dot = max(2.4, h * 0.07)
+    blue_share = 0.64
+    for i in range(total):
+        ang = math.pi - math.pi * i / (total - 1)
+        x = cx - math.cos(ang) * R * 0.82
+        y = acy - math.sin(ang) * h * 1.5
+        col = (40, 90, 170) if i < total * blue_share else (190, 60, 50)
+        draw.ellipse([x - dot, y - dot, x + dot, y + dot], fill=col)
+    # big ballot box centred-left overlapping the arc, with a bold check
+    bw = min(w * 0.3, h * 0.9)
+    bx0, by0 = x0 + w * 0.06, y0 + h * 0.12
+    bx1, by1 = bx0 + bw, by0 + bw * 0.86
+    draw.rectangle([bx0, by0, bx1, by1], fill=(58, 64, 74), outline=(30, 34, 40), width=2)
+    # slot
+    draw.rectangle([bx0 + bw * 0.2, by0 + bw * 0.1, bx1 - bw * 0.2, by0 + bw * 0.2], fill=(20, 24, 30))
+    # ballot paper sticking out with green check
+    draw.polygon([(bx0 + bw * 0.3, by0 - bw * 0.28), (bx0 + bw * 0.72, by0 - bw * 0.28),
+                  (bx0 + bw * 0.66, by0 + bw * 0.12), (bx0 + bw * 0.36, by0 + bw * 0.12)],
+                 fill=(250, 248, 240), outline=(200, 196, 186))
+    ckx, cky = bx0 + bw * 0.51, by0 - bw * 0.12
+    cr = bw * 0.16
+    draw.line([(ckx - cr, cky), (ckx - cr * 0.2, cky + cr * 0.8)], fill=(34, 150, 84), width=max(2, int(cr * 0.45)))
+    draw.line([(ckx - cr * 0.2, cky + cr * 0.8), (ckx + cr, cky - cr * 0.7)], fill=(34, 150, 84), width=max(2, int(cr * 0.45)))
 
 
 def scene_protest(draw, box, params):
