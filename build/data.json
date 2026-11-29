@@ -76,7 +76,7 @@
    "outlets": "WHO · AFP · UVRI", "scene_type": "health", "scene_params": {},
    "scene_caption": "12,021 CASES · 49% FATALITY",
    "pin": {"lat": 0.5, "lon": 25.0}},
-  {"num": 7, "region": "MIDDLE EAST", "field": "CONFLICT", "city": "RIYADH", "badge": "OFFICIAL",
+  {"num": 7, "region": "MIDDLE EAST", "field": "CONFLICT", "city": "RIYADH", "badge": "CLAIM",
    "headline": "Saudi downs five Houthi missiles in a day",
    "body": "The coalition intercepts a cruise missile bound for Riyadh and four ballistics over the south as the Houthis claim hits; civil defence twice alerts Jizan.",
    "why": "Energy infrastructure is now the front line",
@@ -161,5 +161,5 @@
  "datecheck_earlier": "US midterm results Nov 3 · Xi-Trump-Putin trilateral Nov 19 · COP31 collapse Nov 22 · NZ final count Fri 27 · Pacific Archer strike Thu 27 · Jazan refinery hit Thu 26 · Mackenzie verdict Fri 27",
  "datecheck_future": "Spain votes Sun 29 · Qatar Grand Prix Sun 29 · CRS-25 cargo launch Sun 29 · EU hybrid-CO2 rules due Sun 29 · India special session Mon 30 · DRC ring-vaccine trials Mon 30",
  "footer_note": "All 43 stories: Sat 28 Nov 2026, UTC. Drawn scenes, not photos.",
- "legend": "DONE — confirmed event, officials or several wires · REPORT — a single outlet · SAID — one side's claim · ONGOING — still unfolding"
+ "legend": "DONE — confirmed by officials or several wires · REPORT — press or witness accounts, not officially confirmed · SAID — one side's claim · ONGOING — still unfolding"
 }
