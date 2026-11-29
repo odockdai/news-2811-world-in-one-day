@@ -199,29 +199,50 @@ def scene_chart_up(draw, box, params):
 
 
 def scene_drones(draw, box, params):
-    """Quadcopter swarm over a night skyline, tracer fire rising."""
+    """Attack drones swarming a lit night skyline, tracer fire rising to meet them."""
     x0, y0, x1, y1 = box
-    hy = _panel(draw, box, (20, 24, 44), (24, 24, 30), 0.75)
+    hy = _panel(draw, box, (16, 20, 40), (20, 20, 26), 0.72)
     w = x1 - x0
     s = w / 10
-    _cityline(draw, x0 + 2, hy, x1 - 2, (34, 36, 48), 10, 30, 8)
-    for i, (fx, fy, sc) in enumerate([(0.2, 0.25, 1.0), (0.42, 0.15, 0.8), (0.6, 0.3, 1.1),
-                                      (0.8, 0.2, 0.9), (0.32, 0.42, 0.7)]):
+    # dense lit cityline — windows glowing warm
+    x = x0 + 2
+    alt = 0
+    while x < x1 - 2:
+        hh = 10 + ((x * 37 + alt * 11) % 20)
+        draw.rectangle([x, hy - hh, x + 8, hy], fill=(30, 32, 46))
+        for wy in range(int(hy - hh + 3), int(hy - 2), 5):
+            for wx in (x + 2, x + 5):
+                if (wx + wy) % 3 == 0:
+                    draw.rectangle([wx, wy, wx + 2, wy + 2], fill=(246, 200, 96))
+        x += 11
+        alt += 1
+    # searchlight beams sweeping up
+    for bx in (0.18, 0.52, 0.85):
+        draw.polygon([(x0 + w * bx, hy), (x0 + w * bx + 4, hy),
+                      (x0 + w * bx - w * 0.06, y0), (x0 + w * bx - w * 0.06 - 4, y0)],
+                     fill=(36, 42, 66))
+    # drones: bigger, lighter quadcopters with red eyes, spread across the sky
+    for i, (fx, fy, sc) in enumerate([(0.2, 0.28, 1.15), (0.44, 0.16, 0.95), (0.62, 0.34, 1.2),
+                                      (0.82, 0.22, 1.0), (0.32, 0.46, 0.85)]):
         cx = x0 + w * fx
         cy = y0 + (hy - y0) * fy
-        r = s * 0.32 * sc
+        r = s * 0.4 * sc
         for ang in (45, 135, 225, 315):
             rad = math.radians(ang)
             ax = cx + math.cos(rad) * r
             ay = cy + math.sin(rad) * r * 0.6
-            draw.line([(cx, cy), (ax, ay)], fill=(140, 146, 160), width=2)
-            draw.ellipse([ax - 2, ay - 2, ax + 2, ay + 2], fill=(150, 156, 170))
-        draw.ellipse([cx - r * 0.35, cy - r * 0.22, cx + r * 0.35, cy + r * 0.22],
-                     fill=(90, 96, 110))
-        draw.ellipse([cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5], fill=(230, 60, 50))
-    for lx in (0.28, 0.55, 0.75):
-        draw.line([(x0 + w * lx, hy - 2), (x0 + w * (lx + 0.05), y0 + (hy - y0) * 0.4)],
-                  fill=(250, 200, 90), width=1)
+            draw.line([(cx, cy), (ax, ay)], fill=(176, 182, 196), width=2)
+            draw.ellipse([ax - 2.5, ay - 2.5, ax + 2.5, ay + 2.5], fill=(186, 192, 206))
+        draw.ellipse([cx - r * 0.38, cy - r * 0.24, cx + r * 0.38, cy + r * 0.24],
+                     fill=(110, 116, 132), outline=(200, 205, 216))
+        draw.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(240, 70, 58))
+    # tracer fire arcs rising from the city toward the drones
+    for lx, tx in ((0.28, 0.33), (0.55, 0.6), (0.75, 0.8)):
+        x_start = x0 + w * lx
+        x_end = x0 + w * tx
+        y_end = y0 + (hy - y0) * 0.3
+        draw.line([(x_start, hy - 2), (x_end, y_end)], fill=(250, 200, 90), width=1)
+        draw.ellipse([x_end - 1.5, y_end - 1.5, x_end + 1.5, y_end + 1.5], fill=(250, 224, 140))
 
 
 def scene_health(draw, box, params):
