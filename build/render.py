@@ -197,12 +197,12 @@ def render(data_path, out_path):
             dr.rectangle([x0 + 1, capy, x1 - 1, y0 + 1 + scene_h], fill=(20, 24, 30))
             dr.text((capx, capy + 2), cap, font=f_cap, fill=(250, 244, 225))
         elif cap:
-            f_cap = font(F_SANS_B, 9)
-            capy = y0 + 1 + scene_h - 12
-            # dark chip behind the white text so it reads on any art
+            f_cap = font(F_SANS_B, 8)
+            capy = y0 + 1 + scene_h - 11
+            # small dark chip behind the white text so it reads on any art
             cwcap = dr.textlength(cap, font=f_cap)
-            dr.rectangle([x0 + 1, capy, x0 + 5 + cwcap + 6, capy + 11], fill=(20, 24, 30))
-            dr.text((x0 + 5, capy + 1), cap, font=f_cap, fill=(250, 244, 225))
+            dr.rectangle([x0 + 1, capy, x0 + 4 + cwcap + 4, capy + 10], fill=(20, 24, 30))
+            dr.text((x0 + 4, capy + 1), cap, font=f_cap, fill=(250, 244, 225))
         # number circle top-left
         rnum = 11 if big_card else 9
         nx, ny = x0 + rnum + 3, y0 + rnum + 3
